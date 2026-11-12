@@ -1,5 +1,11 @@
 # 📺 GLPI TV Dashboard II
 
+## Comece por aqui
+
+1. Baixe ou clone o repositório. No Chrome, abra `chrome://extensions`, ative o **Modo do desenvolvedor** e carregue a pasta que contém o [`manifest.json`](manifest.json).
+2. Pelo ícone da extensão, configure a URL da listagem de chamados do GLPI e abra o painel. Use uma sessão com acesso à fila que deseja exibir.
+3. Confira os chamados no painel antes de ajustar a rotação das filas, os alertas de SLA e os canais de notificação.
+
 > **Extensão Chrome — Manifest V3**  
 > Versão `1.5.1` · Desenvolvida para exibição em painéis e televisões de central de atendimento
 
