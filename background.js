@@ -473,8 +473,8 @@ async function processUrgentTicket(ticket, cfg) {
       tabId = null;
     }
 
-    // 2. Resume com SAI APP
-    const summary = await summarizeWithSaiApp(description, cfg.apiKeySai);
+    // 2. Prepara um resumo local, sem enviar a descrição a serviços de IA
+    const summary = summarizeDescription(description);
 
     const isSlaWarning = ticket.slaMinutes !== null && ticket.slaMinutes >= 0 && ticket.slaMinutes <= 60;
     const prefix = isSlaWarning
@@ -488,7 +488,7 @@ async function processUrgentTicket(ticket, cfg) {
       `Solicitante: ${ticket.user || 'N/I'}\n` +
       `Setor: ${ticket.userSector || 'N/I'}\n` +
       `Titulo: ${ticket.title}\n\n` +
-      `Resumo SAI APP: ${summary}\n\n` +
+      `Resumo: ${summary}\n\n` +
       `Tecnico: ${ticket.assignee || 'Nao atribuido'}\n\n` +
       `Link: ${ticketUrl}`;
 
@@ -561,37 +561,9 @@ async function getTicketDescription(tabId) {
   });
 }
 
-async function summarizeWithSaiApp(text, apiKey) {
-  // Chave padrão se não houver no config
-  const finalKey = apiKey || "oR/CU4a890qIKP7sdfsafdaf";
-  const templateId = "6a3bea1c9020bef3d7f423a5";
-
-  try {
-    const response = await fetch(`https://sai-library.saiapplications.com/api/templates/${templateId}/execute`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'X-Api-Key': finalKey
-      },
-      body: JSON.stringify({
-        inputs: {
-          "input": text
-        }
-      })
-    });
-    const contentType = response.headers.get("content-type");
-    if (contentType && contentType.includes("application/json")) {
-      const data = await response.json();
-      return data.output || data.result || (data.data ? data.data.output : null) || text.substring(0, 200) + "...";
-    } else {
-      // Se não for JSON, pegamos como texto bruto (provavelmente o resumo direto)
-      const rawText = await response.text();
-      return rawText || text.substring(0, 200) + "...";
-    }
-  } catch (e) {
-    console.error("Erro SAI APP:", e);
-    return text.substring(0, 200) + "... (Erro na API SAI APP)";
-  }
+function summarizeDescription(text) {
+  const description = String(text || '').replace(/\s+/g, ' ').trim();
+  return description.length > 200 ? `${description.slice(0, 200)}...` : description;
 }
 
 async function sendWebhook(url, payload, type = 'generic') {

@@ -46,7 +46,6 @@ const fTitle = document.getElementById('dashTitle');
 const fLocMap = document.getElementById('locationMap');
 const fWebhookTeams = document.getElementById('webhookTeams');
 const fWebhookGoogle = document.getElementById('webhookGoogle');
-const fApiKeySai = document.getElementById('apiKeySai');
 const fTelegramBotToken = document.getElementById('telegramBotToken');
 const fTelegramGlobalChatId = document.getElementById('telegramGlobalChatId');
 
@@ -104,7 +103,6 @@ function loadProfileToForm(profileId) {
     renderContacts(p.contacts || []);
     if (fWebhookTeams) fWebhookTeams.value = p.webhookTeams || '';
     if (fWebhookGoogle) fWebhookGoogle.value = p.webhookGoogle || '';
-    if (fApiKeySai) fApiKeySai.value = p.apiKeySai || '';
     if (fTelegramBotToken) fTelegramBotToken.value = p.telegramBotToken || '';
     if (fTelegramGlobalChatId) fTelegramGlobalChatId.value = p.telegramGlobalChatId || '';
 }
@@ -134,7 +132,6 @@ function saveFormToProfile() {
     p.contacts = collectContacts();
     if (fWebhookTeams) p.webhookTeams = fWebhookTeams.value.trim();
     if (fWebhookGoogle) p.webhookGoogle = fWebhookGoogle.value.trim();
-    if (fApiKeySai) p.apiKeySai = fApiKeySai.value.trim();
     if (fTelegramBotToken) p.telegramBotToken = fTelegramBotToken.value.trim();
     if (fTelegramGlobalChatId) p.telegramGlobalChatId = fTelegramGlobalChatId.value.trim();
 }
@@ -289,7 +286,7 @@ document.getElementById('btnNewProfile')?.addEventListener('click', () => {
         urlOpen: '', urlSolved: '', urlSolvedWeek: '', intervalMin: 5,
         soundNew: '', soundCrit: '', dashTitle: '',
         groupRules: [], hiddenCards: [], locationMap: null,
-        contacts: [], webhookTeams: '', webhookGoogle: '', apiKeySai: 'oR/CU4a890qIKP7sdfsafdaf',
+        contacts: [], webhookTeams: '', webhookGoogle: '',
         telegramBotToken: '', telegramGlobalChatId: ''
     });
     currentConfig.activeProfileId = newId;
@@ -341,7 +338,7 @@ chrome.storage.local.get(CONFIG_KEY, (res) => {
                 urlSolvedWeek: cfg?.urlSolvedWeek || '', intervalMin: cfg?.intervalMin || 5,
                 soundNew: cfg?.soundNew || '', soundCrit: cfg?.soundCrit || '',
                 dashTitle: '', groupRules: [], hiddenCards: [], locationMap: null,
-                contacts: [], webhookTeams: '', webhookGoogle: '', apiKeySai: 'oR/CU4a890qIKP7sdfsafdaf',
+                contacts: [], webhookTeams: '', webhookGoogle: '',
                 telegramBotToken: '', telegramGlobalChatId: ''
             }],
             activeProfileId: 'default'
@@ -357,7 +354,6 @@ chrome.storage.local.get(CONFIG_KEY, (res) => {
         if (!p.contacts) p.contacts = [];
         if (!p.webhookTeams) p.webhookTeams = '';
         if (!p.webhookGoogle) p.webhookGoogle = '';
-        if (!p.apiKeySai) p.apiKeySai = 'oR/CU4a890qIKP7sdfsafdaf';
         if (!p.telegramBotToken) p.telegramBotToken = '';
         if (!p.telegramGlobalChatId) p.telegramGlobalChatId = '';
         // Migra contatos antigos com phone/group para novo formato

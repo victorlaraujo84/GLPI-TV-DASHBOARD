@@ -6,7 +6,7 @@
 2. Pelo ícone da extensão, configure a URL da listagem de chamados do GLPI e abra o painel. Use uma sessão com acesso à fila que deseja exibir.
 3. Confira os chamados no painel antes de ajustar a rotação das filas, os alertas de SLA e os canais de notificação.
 
-> **Extensão Chrome — Manifest V3**  
+> **Extensão Chrome — Manifest V3**
 > Versão `1.5.1` · Desenvolvida para exibição em painéis e televisões de central de atendimento
 
 ---
@@ -156,7 +156,6 @@ Exibe os chamados com as seguintes colunas:
 | **Google Chat — Webhook** | URL do webhook do espaço Google Chat |
 | **Telegram — Bot Token** | Token do bot criado no @BotFather |
 | **Telegram — Canal Global** | Chat ID de destino global (todos os alertas) |
-| **API SAI APP Key** | Chave para resumo automático de chamados via IA (SAI APP) |
 
 ---
 
@@ -180,7 +179,7 @@ O `background.js` monitora continuamente os chamados e dispara notificações au
 ### Formato da Mensagem
 - **Chamado Crítico:** Prefixo `🔔 CHAMADO CRÍTICO #ID`
 - **SLA Expirando:** Prefixo `⏰ SLA EXPIRANDO EM X MINUTOS #ID`
-- Inclui: Fila, Solicitante, Setor, Título, Resumo (via SAI APP), Técnico e link direto
+- Inclui: Fila, Solicitante, Setor, Título, Resumo local da descrição, Técnico e link direto
 
 ---
 
@@ -272,4 +271,5 @@ O SLA é calculado manualmente a partir de:
 - O Dashboard foi desenvolvido para exibição em **modo tela cheia** (F11) em monitores/TVs de central de atendimento
 - As URLs das pesquisas do GLPI devem ser salvas pelo usuário no próprio GLPI antes de configurar a extensão
 - A extensão **não armazena nem transmite credenciais** do GLPI. O acesso às páginas ocorre na sessão ativa do navegador do usuário
-- O campo **API SAI APP** é necessário apenas se desejar o resumo automático de chamados por IA nas notificações
+
+O resumo das notificações é um recorte local de até 200 caracteres da descrição, sem envio a serviços de IA. As notificações continuam sendo enviadas aos canais configurados pelo usuário.
